@@ -1,0 +1,8 @@
+/* Mercury: round, soft and wobbly */
+[data-agent=mercury] .world ellipse{transform-origin:450px 932px;animation:ripple 7.6s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.5);opacity:0}15%{opacity:.55}100%{transform:scale(2.5);opacity:0}}
+.pour li{animation:pour .8s cubic-bezier(.3,0,.2,1) both}
+.pour li:nth-child(1){animation-delay:.45s}.pour li:nth-child(2){animation-delay:.68s}.pour li:nth-child(3){animation-delay:.91s}
+@keyframes pour{0%{opacity:0;transform:translateY(-30px) scale(.94,1.5)}45%{opacity:1;transform:translateY(5px) scale(1.03,.78)}70%{transform:translateY(-2px) scale(.99,1.08)}100%{transform:none}}
+[data-agent=mercury] :is(#run,#hi){border-radius:99px}
+[data-agent=mercury] .node:not(.agent) i{border-radius:50%}

@@ -1,0 +1,8 @@
+/* Hawk: hard edges and quick moves */
+[data-agent=hawk] .world path{transform-origin:450px 520px;animation:call 6.4s cubic-bezier(.1,.5,.4,1) infinite}
+@keyframes call{0%{transform:scale(.8);opacity:0}15%{opacity:.5}100%{transform:scale(2);opacity:0}}
+.strike li{animation:strike .16s cubic-bezier(.1,.8,.2,1) both}
+.strike li:nth-child(1){animation-delay:.42s}.strike li:nth-child(2){animation-delay:.54s}.strike li:nth-child(3){animation-delay:.66s}
+@keyframes strike{from{opacity:0;transform:translateX(-46px) skewX(-24deg)}70%{opacity:1;transform:translateX(5px) skewX(6deg)}}
+[data-agent=hawk] :is(#run,#hi){border-radius:3px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,9px 100%)}
+[data-agent=hawk] #hi{border-color:transparent;background:color-mix(in srgb,var(--accent) 24%,transparent)}

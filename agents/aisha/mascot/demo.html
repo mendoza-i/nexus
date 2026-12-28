@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Aisha demo</title>
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; padding: 24px 16px 40px; background: #ece9e2; color: #5e3c00; font: 17px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 20px }
+  aisha-bot { width: min(360px, 80vw) }
+  form, .moods { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 640px }
+  input { flex: 1 1 240px; min-height: 48px; padding: 0 18px; border: 2px solid #5e3c00; border-radius: 24px; background: #fff; color: inherit; font: inherit }
+  button { min-height: 48px; padding: 0 20px; border: 2px solid #5e3c00; border-radius: 24px; background: #fff; color: #5e3c00; font: 700 16px system-ui, sans-serif; cursor: pointer }
+  button.main { background: #e3a71c; border-color: #e3a71c; color: #2c1c00 }
+  :focus-visible { outline: 3px solid #a8730f; outline-offset: 2px }
+</style>
+</head>
+<body>
+<aisha-bot mood="ready"></aisha-bot>
+
+<form>
+  <input id="words" aria-label="What should Aisha say?" value="Hi, I'm Aisha. Your draft is ready.">
+  <button class="main">Make her speak</button>
+</form>
+
+<div class="moods">
+  <button data-mood="ready">Ready</button>
+  <button data-mood="working">Working</button>
+  <button data-mood="waiting">Needs your OK</button>
+  <button data-mood="done">Done</button>
+  <button data-mood="vibing">Vibing</button>
+  <button data-mood="asleep">Asleep</button>
+  <button id="flow" class="main">Play the whole flow</button>
+</div>
+
+<script src="aisha.js"></script>
+<script>
+  const aisha = document.querySelector('aisha-bot');
+  const wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
+
+  document.querySelector('form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    aisha.speak(document.querySelector('#words').value);
+  });
+
+  for (const button of document.querySelectorAll('[data-mood]')) {
+    button.addEventListener('click', () => { aisha.quiet(); aisha.mood = button.dataset.mood; });
+  }
+
+  // What a real agent does: work, tell you, wait for you
+  document.querySelector('#flow').addEventListener('click', async () => {
+    aisha.mood = 'working';
+    await wait(6.5);
+    await aisha.speak('Your draft is ready. Can I send it?', { then: 'waiting' });
+  });
+</script>
+</body>
+</html>

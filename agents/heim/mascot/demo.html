@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Heim demo</title>
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; padding: 20px 16px 40px; background: #ece9e2; color: #7a0e21; font: 17px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 18px }
+  heim-bot { width: min(340px, 72vw) }
+  #means { margin: 0; min-height: 1.5em; text-align: center }
+  form, .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 640px }
+  input { flex: 1 1 240px; min-height: 48px; padding: 0 18px; border: 2px solid; border-radius: 24px; background: #fff; color: inherit; font: inherit }
+  button { min-height: 48px; padding: 0 20px; border: 2px solid #7a0e21; border-radius: 24px; background: #fff; color: #7a0e21; font: 700 16px system-ui, sans-serif; cursor: pointer }
+  button.main, button[aria-pressed=true] { background: #8c1025; border-color: #8c1025; color: #ffffff }
+  button:disabled { opacity: .45; cursor: default }
+  :focus-visible { outline: 3px solid #b98312; outline-offset: 2px }
+</style>
+</head>
+<body>
+<heim-bot></heim-bot>
+<p id="means" aria-live="polite"></p>
+<div class="row" id="moods"></div>
+<div class="row">
+  <button id="job" class="main">Give Heim a job</button>
+  <button id="ok" class="main" disabled>Say OK</button>
+</div>
+<form>
+  <input id="words" aria-label="What should Heim say?" value="Hi, I'm Heim. Your projects are all here.">
+  <button>Make it speak</button>
+</form>
+
+<script src="heim.js"></script>
+<script>
+  const heim = document.querySelector('heim-bot'), { moods, talk } = customElements.get('heim-bot');
+  const $ = (id) => document.getElementById(id), wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
+
+  // One button for every mood
+  for (const { name, label } of moods) {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.dataset.mood = name;
+    button.onclick = () => { heim.quiet(); $('ok').disabled = true; if (name === talk) heim.speak($('words').value); else heim.mood = name; };
+    $('moods').append(button);
+  }
+  const update = () => {
+    $('means').textContent = moods.find((m) => m.name === heim.mood).means;
+    document.querySelectorAll('[data-mood]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mood === heim.mood));
+  };
+  new MutationObserver(update).observe(heim, { attributes: true });
+  update();
+
+  document.querySelector('form').onsubmit = (event) => { event.preventDefault(); heim.speak($('words').value); };
+
+  // What a real agent does: work, ask you, and wait
+  $('job').onclick = async () => {
+    $('job').disabled = true; $('ok').disabled = true;
+    heim.mood = 'collecting';
+    await wait(5.8);
+    await heim.speak('I found a locked file. Can I open it?', { then: 'knocking' });
+    $('ok').disabled = false; $('job').disabled = false;
+  };
+  // and only then it finishes the job
+  $('ok').onclick = async () => {
+    $('ok').disabled = true;
+    heim.mood = 'unlocking';
+    await wait(5.7);
+    heim.mood = 'found';
+  };
+</script>
+</body>
+</html>

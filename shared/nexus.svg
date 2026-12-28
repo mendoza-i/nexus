@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Nexus</title>
+  <rect width="64" height="64" rx="14" fill="#081527"/>
+  <path fill="#f5fbff" d="M10 53V12H20L40 38V26H50V53H40L20 27V53Z"/>
+  <path fill="#68fce0" d="M34 5H41L46 11 51 5H58L50 15 58 24H51L46 18 41 24H34L42 15Z"/>
+</svg>

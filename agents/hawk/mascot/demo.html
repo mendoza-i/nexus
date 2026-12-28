@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hawk demo</title>
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; padding: 20px 16px 40px; background: #ece9e2; color: #1c3486; font: 17px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 18px }
+  hawk-bot { width: min(340px, 72vw) }
+  #means { margin: 0; min-height: 1.5em; text-align: center }
+  form, .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 640px }
+  input { flex: 1 1 240px; min-height: 48px; padding: 0 18px; border: 2px solid; border-radius: 24px; background: #fff; color: inherit; font: inherit }
+  button { min-height: 48px; padding: 0 20px; border: 2px solid #1c3486; border-radius: 24px; background: #fff; color: #1c3486; font: 700 16px system-ui, sans-serif; cursor: pointer }
+  button.main, button[aria-pressed=true] { background: #e3a71c; border-color: #e3a71c; color: #101f57 }
+  button:disabled { opacity: .45; cursor: default }
+  :focus-visible { outline: 3px solid #23409a; outline-offset: 2px }
+</style>
+</head>
+<body>
+<hawk-bot></hawk-bot>
+<p id="means" aria-live="polite"></p>
+<div class="row" id="moods"></div>
+<div class="row">
+  <button id="job" class="main">Give Hawk a job</button>
+  <button id="ok" class="main" disabled>Say OK</button>
+</div>
+<form>
+  <input id="words" aria-label="What should Hawk say?" value="Hi, I'm Hawk. All your websites are up.">
+  <button>Make it speak</button>
+</form>
+
+<script src="hawk.js"></script>
+<script>
+  const hawk = document.querySelector('hawk-bot'), { moods, talk } = customElements.get('hawk-bot');
+  const $ = (id) => document.getElementById(id), wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
+
+  // One button for every mood
+  for (const { name, label } of moods) {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.dataset.mood = name;
+    button.onclick = () => { hawk.quiet(); $('ok').disabled = true; if (name === talk) hawk.speak($('words').value); else hawk.mood = name; };
+    $('moods').append(button);
+  }
+  const update = () => {
+    $('means').textContent = moods.find((m) => m.name === hawk.mood).means;
+    document.querySelectorAll('[data-mood]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mood === hawk.mood));
+  };
+  new MutationObserver(update).observe(hawk, { attributes: true });
+  update();
+
+  document.querySelector('form').onsubmit = (event) => { event.preventDefault(); hawk.speak($('words').value); };
+
+  // What a real agent does: work, ask you, and wait
+  $('job').onclick = async () => {
+    $('job').disabled = true; $('ok').disabled = true;
+    hawk.mood = 'hunting';
+    await wait(5.5);
+    hawk.mood = 'locked';
+    await wait(2.8);
+    await hawk.speak('One of your pages is down. Should I take a closer look?', { then: 'curious' });
+    $('ok').disabled = false; $('job').disabled = false;
+  };
+  // and only then it finishes the job
+  $('ok').onclick = async () => {
+    $('ok').disabled = true;
+    hawk.mood = 'diving';
+    await wait(5.6);
+    hawk.mood = 'caught';
+  };
+</script>
+</body>
+</html>

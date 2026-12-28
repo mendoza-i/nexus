@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus · Agent Collection</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 64x64">
+<link rel="icon" href="shared/nexus.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="shared/base.css"><link rel="stylesheet" href="shared/viewer.css">
+<!-- each agent's own style -->
+<link rel="stylesheet" href="agents/aisha/mascot/motion.css">
+<link rel="stylesheet" href="agents/hawk/view.css">
+<link rel="stylesheet" href="agents/mercury/view.css">
+<link rel="stylesheet" href="agents/heim/view.css">
+<body><main><canvas class="sky" aria-hidden="true"></canvas>
+<h1 aria-label="Nexus">Ne<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M1 5H23L40 26 57 5H79L51 40 79 75H57L40 54 23 75H1L29 40Z"/><path fill="#081527" d="M40 31L47 40 40 49 33 40Z"/></svg>us</h1>
+<div class="section-title">Agents</div>
+<div class="arena"><div id="roster"></div></div>
+</main>
+<dialog aria-labelledby="heading"><button class="close" aria-label="Close">×</button>
+<div class="detail">
+<div class="selection"><div id="rail"></div>
+<div class="moods"><button id="prev" aria-label="Previous mood">‹</button><span id="expression" aria-live="polite"></span><button id="next" aria-label="Next mood">›</button></div></div>
+<div class="profile">
+<div class="world" aria-hidden="true"></div>
+<button class="rig figure"></button>
+<div class="copy"><h2 id="heading"></h2><ul></ul><p id="said" aria-live="polite" hidden></p><button id="hi">Say hi</button></div>
+</div></div>
+<section class="map" hidden>
+<header><button id="back">‹ &nbsp; <b></b></button><h3>Agent harness</h3><small>Local demo</small></header>
+<div class="board"><svg class="wires" aria-hidden="true"></svg></div>
+<div class="info"><i class="art" id="actor" aria-hidden="true"></i><div class="line" aria-live="polite"><strong id="step"></strong><p id="sample"></p></div>
+<div class="controls"><button id="run">Run demo</button><button id="reset">Reset</button></div></div>
+</section></dialog>
+<script src="shared/sky.js"></script>
+<script src="shared/agents.js"></script>
+<script src="shared/harness.js"></script>
+
+<!-- the agents, in the order of their cards -->
+<script src="agents/aisha/mascot/motion.js"></script>
+<script src="agents/aisha/harness.js"></script>
+<script src="agents/aisha/view.js"></script>
+
+<script src="agents/hawk/mascot/hawk.js"></script>
+<script src="agents/hawk/harness.js"></script>
+<script src="agents/hawk/view.js"></script>
+
+<script src="agents/mercury/mascot/mercury.js"></script>
+<script src="agents/mercury/harness.js"></script>
+<script src="agents/mercury/view.js"></script>
+
+<script src="agents/heim/mascot/heim.js"></script>
+<script src="agents/heim/harness.js"></script>
+<script src="agents/heim/view.js"></script>
+
+<script src="shared/viewer.js"></script></body></html>

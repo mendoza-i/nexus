@@ -1,0 +1,31 @@
+@font-face{font-family:Space;src:url(fonts/SpaceGrotesk_700Bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;background:#050710;color:#fff;overflow:hidden;font:700 16px Space,sans-serif}button{color:inherit;font:inherit;background:none;border:none;cursor:pointer;padding:0}button:focus-visible{outline:2px solid #8affe8;outline-offset:4px}
+main{height:100vh;height:100dvh;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:17% 5% 78%;--mint:#77fbe1}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1{margin:auto;display:flex;align-items:center;font-size:min(11.5dvh,14vw,116px);line-height:1;letter-spacing:-.075em;padding-right:.07em;text-shadow:0 5px 24px #03071b80}
+h1 svg{width:.74em;margin:.06em -.024em 0 .047em;fill:#68fce0;filter:drop-shadow(0 0 13px #36ffe55c)}
+h1 svg{animation:starlight 7.5s ease-in-out infinite}
+@keyframes starlight{0%,28%,100%{fill:#64edd4;filter:drop-shadow(0 0 6px #4efdd735)}43%{fill:#d6fff7;filter:drop-shadow(0 0 16px #56ffe998)}65%{fill:#64edd4;filter:drop-shadow(0 0 6px #4efdd735)}}
+.section-title{margin:auto;display:flex;gap:20px;align-items:center;font-size:clamp(16px,2.45dvh,24px);letter-spacing:.045em;color:#aaf8e8;line-height:1.2}
+.section-title:before,.section-title:after{content:'';background:linear-gradient(90deg,transparent,#68cab586);height:1px;width:min(11vw,132px)}
+.section-title:after{transform:rotate(180deg)}
+.arena{position:relative;width:100%;height:100%}
+/* Four cards of the same size, always on one page */
+#roster{--cw:min(21.4vw,36dvh,330px);--ch:min(57dvh,calc(var(--cw)*1.5));position:absolute;inset:0 0 4dvh;display:grid;grid-template-columns:repeat(4,var(--cw));grid-auto-rows:var(--ch);gap:min(3.6dvh,30px) min(2.7vw,42px);place-content:center}
+.card{position:relative;border-radius:clamp(10px,1.15vw,22px);width:100%;height:100%;isolation:isolate;container-type:size;touch-action:manipulation}
+.card:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:clamp(10px,1.15vw,22px);border:1px solid color-mix(in srgb,var(--tone) 36%,#1e2941);background:radial-gradient(ellipse 85% 70% at 50% 45%,color-mix(in srgb,var(--tone) 24%,transparent),transparent 87%),linear-gradient(#101524,#090d18);box-shadow:0 11px 23px #030c2240;transition:.25s}
+.card:after{content:"";position:absolute;left:37.5%;width:25%;height:3px;top:0;border-radius:3px;background:var(--tone);opacity:.65;transition:.25s}
+.art{position:absolute;inset:7% 0 auto;margin:auto;width:min(92cqw,62cqh);aspect-ratio:940/1060;transition:transform .3s,filter .3s}
+.art img{display:block;width:100%;height:100%}
+.art>:not(img){position:absolute;left:2.13%;top:4.7%;width:95.7%;transform-origin:50% 78%}
+.card span{position:absolute;inset:auto 0 8%;font-size:clamp(17px,min(11.5cqw,8cqh),34px);letter-spacing:-.03em;line-height:1.1}
+.card:is(:hover,:focus-visible):before{border-color:var(--tone);box-shadow:0 0 26px color-mix(in srgb,var(--tone) 30%,transparent),inset 0 0 27px color-mix(in srgb,var(--tone) 20%,transparent);transform:translateY(-4px)}
+.card:is(:hover,:focus-visible){color:var(--tone)}
+.card:is(:hover,:focus-visible) .art{transform:translateY(-3%) scale(1.05)}
+.card:is(:hover,:focus-visible):after{top:-5px;opacity:1;box-shadow:0 0 12px var(--tone)}
+@media(max-width:760px) and (orientation:portrait){#roster{--cw:min(43vw,30dvh);--ch:min(34dvh,calc(var(--cw)*1.45));grid-template-columns:repeat(2,var(--cw));gap:min(2.4dvh,18px) min(4vw,18px)}}
+/* the cards step back while a profile is open */
+.arena{transition:opacity .3s,visibility .3s}
+main:has(~dialog[open]:not(.exit)) :is(.arena,h1,.section-title){opacity:0;visibility:hidden}
+h1,.section-title{transition:opacity .3s,visibility .3s}
